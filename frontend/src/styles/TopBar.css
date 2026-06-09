@@ -1,0 +1,104 @@
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #252526;
+    border-bottom: 1px solid #3c3c3c;
+    padding: 0 20px;
+    height: 48px;
+    flex-shrink: 0;
+    gap: 12px;
+}
+
+.topbar-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #4fc3f7;
+    letter-spacing: -0.3px;
+    flex-shrink: 0;
+}
+
+.topbar-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.875rem;
+    color: #858585;
+    flex-wrap: wrap;
+}
+
+.topbar-room strong,
+.topbar-users strong {
+    color: #d4d4d4;
+}
+
+/* Language selector group */
+.topbar-lang-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.topbar-lang-select {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border: 1px solid #3c3c3c;
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.topbar-lang-select:hover,
+.topbar-lang-select:focus {
+    border-color: #4fc3f7;
+}
+
+.topbar-lang-select option {
+    background: #1e1e1e;
+}
+
+/* Validation badge */
+.topbar-validation-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 10px;
+    white-space: nowrap;
+    cursor: default;
+    user-select: none;
+}
+
+.badge--live {
+    background: #1a3a1a;
+    color: #4caf50;
+    border: 1px solid #2e7d32;
+}
+
+.badge--highlight {
+    background: #2a2a1a;
+    color: #ffa726;
+    border: 1px solid #5a4a00;
+}
+
+/* Copy button */
+.topbar-copy {
+    background: #3c3c3c;
+    color: #d4d4d4;
+    border: 1px solid #555;
+    border-radius: 5px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.topbar-copy:hover {
+    background: #4fc3f7;
+    color: #1e1e1e;
+    border-color: #4fc3f7;
+}

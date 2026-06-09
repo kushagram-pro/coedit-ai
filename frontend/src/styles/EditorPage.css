@@ -1,0 +1,11 @@
+.editor-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+}
+
+.editor-wrapper {
+    flex: 1;
+    overflow: hidden;
+}
