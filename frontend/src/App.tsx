@@ -3,12 +3,27 @@ import JoinPage from './pages/JoinPage';
 import EditorPage from './pages/EditorPage';
 import './styles/global.css';
 
-export default function App() {
-    const [roomId, setRoomId] = useState<string | null>(null);
+interface Session {
+    roomId: string;
+    username: string;
+}
 
-    if (!roomId) {
-        return <JoinPage onJoin={setRoomId} />;
+export default function App() {
+    const [session, setSession] = useState<Session | null>(null);
+
+    if (!session) {
+        return (
+            <JoinPage
+                onJoin={(roomId, username) => setSession({ roomId, username })}
+            />
+        );
     }
 
-    return <EditorPage roomId={roomId} />;
+    return (
+        <EditorPage
+            roomId={session.roomId}
+            username={session.username}
+            onLeave={() => setSession(null)}
+        />
+    );
 }

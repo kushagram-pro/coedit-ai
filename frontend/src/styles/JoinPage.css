@@ -79,3 +79,18 @@
     opacity: 0.4;
     cursor: not-allowed;
 }
+
+.join-button--secondary {
+    background: transparent;
+    color: #4fc3f7;
+    border: 1px solid #4fc3f7;
+}
+
+.join-button--secondary:hover:not(:disabled) {
+    background: #4fc3f71a;
+}
+
+.join-button--secondary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}

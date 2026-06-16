@@ -2,15 +2,26 @@ import { useState } from 'react';
 import '../styles/JoinPage.css';
 
 interface JoinPageProps {
-    onJoin: (roomId: string) => void;
+    onJoin: (roomId: string, username: string) => void;
+}
+
+function generateRoomId(): string {
+    return Math.random().toString(36).substring(2, 8).toUpperCase();
 }
 
 export default function JoinPage({ onJoin }: JoinPageProps) {
     const [roomId, setRoomId] = useState('');
+    const [username, setUsername] = useState('');
+
+    const canJoin = roomId.trim() && username.trim();
 
     const handleJoin = () => {
-        const trimmed = roomId.trim();
-        if (trimmed) onJoin(trimmed);
+        if (canJoin) onJoin(roomId.trim(), username.trim());
+    };
+
+    const handleCreate = () => {
+        if (!username.trim()) return;
+        onJoin(generateRoomId(), username.trim());
     };
 
     const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -26,14 +37,33 @@ export default function JoinPage({ onJoin }: JoinPageProps) {
                     <input
                         className="join-input"
                         type="text"
-                        placeholder="Enter Room ID"
-                        value={roomId}
-                        onChange={(e) => setRoomId(e.target.value)}
+                        placeholder="Your name"
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
                         onKeyDown={handleKeyDown}
                         autoFocus
                     />
-                    <button className="join-button" onClick={handleJoin} disabled={!roomId.trim()}>
+                    <input
+                        className="join-input"
+                        type="text"
+                        placeholder="Room ID"
+                        value={roomId}
+                        onChange={(e) => setRoomId(e.target.value)}
+                        onKeyDown={handleKeyDown}
+                    />
+                    <button
+                        className="join-button"
+                        onClick={handleJoin}
+                        disabled={!canJoin}
+                    >
                         Join Room
+                    </button>
+                    <button
+                        className="join-button join-button--secondary"
+                        onClick={handleCreate}
+                        disabled={!username.trim()}
+                    >
+                        Create New Room
                     </button>
                 </div>
             </div>

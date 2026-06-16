@@ -1,15 +1,25 @@
 import { useState } from 'react';
 import { LANGUAGES, findLanguage } from '../languages';
+import type { User } from '../pages/EditorPage';
 import '../styles/TopBar.css';
 
 interface TopBarProps {
     roomId: string;
-    userCount: number;
+    users: User[];
     language: string;
+    connected: boolean;
     onLanguageChange: (language: string) => void;
+    onLeave: () => void;
 }
 
-export default function TopBar({ roomId, userCount, language, onLanguageChange }: TopBarProps) {
+export default function TopBar({
+    roomId,
+    users,
+    language,
+    connected,
+    onLanguageChange,
+    onLeave,
+}: TopBarProps) {
     const [copied, setCopied] = useState(false);
 
     const handleCopy = () => {
@@ -23,11 +33,33 @@ export default function TopBar({ roomId, userCount, language, onLanguageChange }
 
     return (
         <div className="topbar">
-            <span className="topbar-title">CoEdit AI</span>
+            <div className="topbar-left">
+                <span className="topbar-title">CoEdit AI</span>
+                <span
+                    className={`topbar-status ${connected ? 'status--connected' : 'status--disconnected'}`}
+                    title={connected ? 'Connected' : 'Disconnected'}
+                />
+            </div>
 
             <div className="topbar-meta">
-                <span className="topbar-room">Room: <strong>{roomId}</strong></span>
-                <span className="topbar-users">Users Online: <strong>{userCount}</strong></span>
+                <button className="topbar-room-btn" onClick={handleCopy} title="Click to copy Room ID">
+                    <span className="topbar-room-label">Room</span>
+                    <strong className="topbar-room-id">{roomId}</strong>
+                    <span className="topbar-copy-hint">{copied ? '✓' : '⧉'}</span>
+                </button>
+
+                <div className="topbar-avatars">
+                    {users.map((user) => (
+                        <span
+                            key={user.id}
+                            className="topbar-avatar"
+                            style={{ background: user.color }}
+                            title={user.name}
+                        >
+                            {user.name[0].toUpperCase()}
+                        </span>
+                    ))}
+                </div>
 
                 <div className="topbar-lang-wrapper">
                     <select
@@ -53,8 +85,8 @@ export default function TopBar({ roomId, userCount, language, onLanguageChange }
                     </span>
                 </div>
 
-                <button className="topbar-copy" onClick={handleCopy}>
-                    {copied ? 'Copied!' : 'Copy Room ID'}
+                <button className="topbar-leave" onClick={onLeave}>
+                    Leave
                 </button>
             </div>
         </div>

@@ -4,39 +4,130 @@
     justify-content: space-between;
     background: #252526;
     border-bottom: 1px solid #3c3c3c;
-    padding: 0 20px;
+    padding: 0 16px;
     height: 48px;
     flex-shrink: 0;
     gap: 12px;
 }
 
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
 .topbar-title {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: 700;
     color: #4fc3f7;
     letter-spacing: -0.3px;
+}
+
+/* Connection status dot */
+.topbar-status {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
     flex-shrink: 0;
+}
+
+.status--connected {
+    background: #4caf50;
+    box-shadow: 0 0 6px #4caf5088;
+}
+
+.status--disconnected {
+    background: #ef5350;
+    box-shadow: 0 0 6px #ef535088;
 }
 
 .topbar-meta {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
     font-size: 0.875rem;
     color: #858585;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow: hidden;
 }
 
-.topbar-room strong,
-.topbar-users strong {
+/* Clickable room ID pill */
+.topbar-room-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #1e1e1e;
+    border: 1px solid #3c3c3c;
+    border-radius: 5px;
+    padding: 4px 10px;
+    cursor: pointer;
+    color: #858585;
+    font-size: 0.8rem;
+    transition: border-color 0.15s;
+    white-space: nowrap;
+}
+
+.topbar-room-btn:hover {
+    border-color: #4fc3f7;
     color: #d4d4d4;
+}
+
+.topbar-room-label {
+    color: #555;
+}
+
+.topbar-room-id {
+    color: #d4d4d4;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.topbar-copy-hint {
+    color: #4fc3f7;
+    font-size: 0.75rem;
+}
+
+/* User avatars */
+.topbar-avatars {
+    display: flex;
+    align-items: center;
+    gap: -4px;
+}
+
+.topbar-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #1e1e1e;
+    border: 2px solid #252526;
+    margin-left: -4px;
+    cursor: default;
+    user-select: none;
+    flex-shrink: 0;
+    transition: transform 0.15s;
+}
+
+.topbar-avatars .topbar-avatar:first-child {
+    margin-left: 0;
+}
+
+.topbar-avatar:hover {
+    transform: translateY(-2px);
+    z-index: 1;
 }
 
 /* Language selector group */
 .topbar-lang-wrapper {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
 }
 
 .topbar-lang-select {
@@ -83,22 +174,22 @@
     border: 1px solid #5a4a00;
 }
 
-/* Copy button */
-.topbar-copy {
-    background: #3c3c3c;
-    color: #d4d4d4;
-    border: 1px solid #555;
+/* Leave button */
+.topbar-leave {
+    background: transparent;
+    color: #858585;
+    border: 1px solid #444;
     border-radius: 5px;
-    padding: 5px 12px;
+    padding: 4px 12px;
     font-size: 0.8rem;
     cursor: pointer;
-    transition: background 0.15s, color 0.15s;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
     white-space: nowrap;
     flex-shrink: 0;
 }
 
-.topbar-copy:hover {
-    background: #4fc3f7;
-    color: #1e1e1e;
-    border-color: #4fc3f7;
+.topbar-leave:hover {
+    background: #ef535020;
+    color: #ef5350;
+    border-color: #ef5350;
 }
